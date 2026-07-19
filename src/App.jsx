@@ -3,7 +3,12 @@ import Sidebar from "./components/Sidebar";
 import TopBar from "./components/TopBar";
 import Overview from "./components/Overview";
 import Board from "./components/Board";
+import Calendar from "./components/Calendar";
 import Insights from "./components/Insights";
+import Habits from "./components/Habits";
+import Goals from "./components/Goals";
+import Focus from "./components/Focus";
+import Notes from "./components/Notes";
 import TaskModal from "./components/TaskModal";
 import Login from "./components/Login";
 import { useAuth } from "./contexts/AuthContext";
@@ -81,8 +86,18 @@ export default function App() {
               deleteTask={deleteTask}
               onEdit={(t) => setModalTask(t)}
             />
+          ) : view === "calendar" ? (
+            <Calendar tasks={tasks} onOpenTask={(t) => setModalTask(t)} />
+          ) : view === "insights" ? (
+            <Insights tasks={tasks} theme={theme} />
+          ) : view === "habits" ? (
+            <Habits />
+          ) : view === "goals" ? (
+            <Goals tasks={tasks} />
+          ) : view === "focus" ? (
+            <Focus tasks={tasks} />
           ) : (
-            <Insights tasks={tasks} />
+            <Notes />
           )}
         </div>
       </main>
